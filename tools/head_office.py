@@ -1,10 +1,13 @@
-"""Head Office API: a small practice server for Session 6.
+"""Head Office API: a small practice server for Sessions 6 and 7.
 
 It plays the bank's head office. Your code sends it requests over HTTP and
 reads its JSON replies, exactly as it would with a real API.
 
 Start it (and leave this terminal open):
     uv run python tools/head_office.py
+
+Session 7 starts it slow, so every rate (and every branches page) takes 1 second:
+    uv run python tools/head_office.py --slow 1
 
 Then open http://127.0.0.1:8006 in a browser to see what it offers.
 Every endpoint except / needs this header:   Authorization: Bearer demo-key
@@ -86,6 +89,8 @@ class HeadOffice(BaseHTTPRequestHandler):
             pair = (frm.upper(), to.upper())
             if pair not in RATES:
                 return self.reply(404, {"error": f"unknown currency pair: {pair[0]} to {pair[1]}"})
+            if self.server.slow:
+                time.sleep(self.server.slow)  # Session 7: pretend the head office is far away
             return self.reply(200, {"from": pair[0], "to": pair[1], "rate": RATES[pair]})
 
         if url.path == "/busy":
@@ -97,6 +102,8 @@ class HeadOffice(BaseHTTPRequestHandler):
             return self.reply(200, {"status": "ok", "message": "head office is free now"})
 
         if url.path == "/branches":
+            if self.server.slow:
+                time.sleep(self.server.slow)  # Session 7: slow pages too
             try:
                 page = int(query.get("page", "1"))
             except ValueError:
@@ -135,11 +142,12 @@ class HeadOffice(BaseHTTPRequestHandler):
                          "amount": amount, "status": "received"})
 
 
-def start(port=0, retry_after=1, quiet=True):
+def start(port=0, retry_after=1, quiet=True, slow=0):
     """Start the server in the background. Returns (server, base_url). Used by the tests."""
     server = ThreadingHTTPServer(("127.0.0.1", port), HeadOffice)
     server.busy_calls, server.busy_times = 0, []
     server.next_id, server.retry_after, server.quiet = 1000, retry_after, quiet
+    server.slow = slow
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, f"http://127.0.0.1:{server.server_address[1]}"
 
@@ -148,7 +156,10 @@ if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", PORT), HeadOffice)
     server.busy_calls, server.busy_times = 0, []
     server.next_id, server.retry_after, server.quiet = 1000, 1, False
+    server.slow = float(sys.argv[sys.argv.index("--slow") + 1]) if "--slow" in sys.argv else 0
     print(f"Head Office API running at http://127.0.0.1:{PORT}   (Ctrl+C to stop)")
+    if server.slow:
+        print(f"Slow mode: every rate and every branches page takes {server.slow:g} seconds")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
