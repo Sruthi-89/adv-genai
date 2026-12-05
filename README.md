@@ -63,19 +63,204 @@ Mac / Linux: `cp starters/s03_clean_text.py mywork/clean_text.py`.
 
 ---
 
-## Session 4 — Python essentials II: decide loan eligibility
+## Session 4 — Python essentials II: three customers at a loan counter
 
 | # | Step | Command |
 |---|---|---|
 | 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
 | 2 | Copy the starter into your work repository | `copy starters\s04_loan_rules.py mywork\loan_rules.py` |
-| 3 | Fill in the five function bodies in `mywork\loan_rules.py` — Copilot off, names unchanged | `code mywork\loan_rules.py` |
-| 4 | **Checkpoint** (from the `adv-genai` folder) | `uv run pytest tests/test_s04.py` → `8 passed` |
-| 5 | See it work, then save your work | `uv run python mywork\loan_rules.py` · in `mywork`: `git add loan_rules.py` · `git commit -m "Add loan eligibility rules"` · `git push` |
+| 3 | Do the four builds in `mywork\loan_rules.py` — Copilot off, names unchanged. Stuck for two minutes? Read one hint in `starters\s04_hints.md` | `code mywork\loan_rules.py` |
+| 4 | Check one build at a time (from the `adv-genai` folder) | `uv run pytest tests/test_s04.py -k build1` (then `build2`, `build3`, `build4`) |
+| 5 | **Checkpoint**: everything | `uv run pytest tests/test_s04.py` → `8 passed` |
+| 6 | See it work, then save your work | `uv run python mywork\loan_rules.py` · in `mywork`: `git add loan_rules.py` · `git commit -m "Add loan eligibility rules"` · `git push` |
 
 Mac / Linux: `cp starters/s04_loan_rules.py mywork/loan_rules.py`.
 
+**Practice after class** (three short exercises, easy to hard, each with its own test): `copy starters\s04_practice.py mywork\s04_practice.py`, then `uv run pytest tests/test_s04_practice.py -k easy` (then `medium`, `hard`).
+
 ---
+
+## Session 4b — From functions to objects: Student, Classroom, BankAccount
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Warm-up file, typed with the instructor (functions, then three students without a class) | `code mywork\warmup.py` · run after each step: `uv run python mywork\warmup.py` |
+| 3 | The College classes, typed with the instructor — Copilot off | `code mywork\college.py` · `uv run python mywork\college.py` |
+| 4 | **Check** the College code | `uv run pytest tests/test_s04b.py -k college` → `3 passed` |
+| 5 | Your turn: copy the BankAccount starter, then do the four builds. Stuck for two minutes? Read one hint in `starters\s04b_hints.md` | `copy starters\s04b_bank.py mywork\bank.py` · `code mywork\bank.py` |
+| 6 | Check one build at a time | `uv run pytest tests/test_s04b.py -k build1` (then `build2`, `build3`, `build4`) |
+| 7 | **Checkpoint**: everything | `uv run pytest tests/test_s04b.py` → `9 passed` |
+| 8 | See it work, then save your work (from inside `mywork`) | `uv run python mywork\bank.py` · `cd mywork` · `git add warmup.py college.py bank.py` · `git commit -m "Add functions warm-up, Student and BankAccount classes"` · `git push` |
+
+Mac / Linux: `cp starters/s04b_bank.py mywork/bank.py`, and `/` instead of `\` in paths.
+
+**Practice after class** (calculator, Employee, Course — easy to hard, each with its own test): `copy starters\s04b_practice.py mywork\s04b_practice.py`, then `uv run pytest tests/test_s04b_practice.py -k easy` (then `medium`, `hard`).
+
+---
+
+## Session 5 — Classes and project structure: the loanapp package
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Copy the starter **folder** into your work repository | `Copy-Item -Recurse starters\s05_loanapp mywork\loanapp` |
+| 3 | Fill in the bodies in `mywork\loanapp` (`__init__.py`, `products.py`, `config.py`) — Copilot off, names unchanged | `code mywork\loanapp` |
+| 4 | **Checkpoint** (from the `adv-genai` folder) | `uv run pytest tests/test_s05.py` → `10 passed` |
+| 5 | See it work, then save your work (both from inside `mywork`) | `uv run python -m loanapp.demo` · `git add loanapp` · `git commit -m "Add loanapp package"` · `git push` |
+
+Mac / Linux: `cp -r starters/s05_loanapp mywork/loanapp`. Run step 2 once only: a second run puts the folder inside the first copy.
+
+---
+
+## Session 6 — JSON, HTTP and REST: our branch calls the head office
+
+No starter file today: you build `mywork\head_office_client.py` from an empty file, line by line, in five steps.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Create your empty file and save it (Ctrl+S) | `code mywork\head_office_client.py` |
+| 3 | In a **second terminal**, start the practice head office and leave it running | `uv run python tools\head_office.py` |
+| 4 | After each step, run your file | `uv run python mywork\head_office_client.py` |
+| 5 | Fell behind? Copy the file as it is at the end of that step (replaces yours) | `copy catchup\s06\step3.py mywork\head_office_client.py` (step1 to step5) |
+| 6 | **Checkpoint** after step 5 (one step only: add `-k step3`) | `uv run pytest tests/test_s06.py` → `8 passed` |
+| 7 | Save your work (inside `mywork`) | `git add head_office_client.py` · `git commit -m "Talk to the head office over HTTP"` · `git push` |
+
+Mac / Linux: `cp catchup/s06/step3.py mywork/head_office_client.py`, and `/` instead of `\` in paths.
+
+**An LLM call with no SDK** (uses your own `.env`): `uv run python starters\s06_raw_llm_call.py`.
+
+**Practice after class** (status codes, a converter, pagination — easy to hard, each with its own test): `copy starters\s06_practice.py mywork\s06_practice.py`, then `uv run pytest tests/test_s06_practice.py -k easy` (then `medium`, `hard`).
+
+---
+
+## Session 7 — Async and Pydantic: check at the door, then ask together
+
+No starter file today: you build `mywork\async_branch.py` from an empty file, line by line, in five steps.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Create your empty file and save it (Ctrl+S) | `code mywork\async_branch.py` |
+| 3 | In a **second terminal**, start the head office in **slow mode** and leave it running (stop last week's copy first with Ctrl+C) | `uv run python tools\head_office.py --slow 1` |
+| 4 | After each step, run your file | `uv run python mywork\async_branch.py` |
+| 5 | Fell behind? Copy the file as it is at the end of that step (replaces yours) | `copy catchup\s07\step3.py mywork\async_branch.py` (step1 to step5) |
+| 6 | **Checkpoint** after step 5 (one step only: add `-k step4`) | `uv run pytest tests/test_s07.py` → `8 passed` |
+| 7 | Save your work (inside `mywork`) | `git add async_branch.py` · `git commit -m "Check applications and ask together"` · `git push` |
+
+Mac / Linux: `cp catchup/s07/step3.py mywork/async_branch.py`, and `/` instead of `\` in paths.
+
+**A prompt that allows `await`** (used in class): `uv run python -m asyncio`.
+
+**Async with a real LLM** (uses your own `.env`; run it once, not in a loop): `uv run python starters\s07_llm_together.py`.
+
+**Practice after class** (a Customer model, counting valid rows, fetching pages together — easy to hard): `copy starters\s07_practice.py mywork\s07_practice.py`, then `uv run pytest tests/test_s07_practice.py -k easy` (then `medium`, `hard`).
+
+---
+
+## Session 8 — APIs, Starlette and FastAPI: our branch becomes a service
+
+No starter file today: you build `mywork\branch_api.py` from an empty file, line by line, in five steps.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files and install FastAPI (in the `adv-genai` folder) | `git pull` then `uv sync` |
+| 2 | Create your empty file and save it (Ctrl+S) | `code mywork\branch_api.py` |
+| 3 | **Terminal A:** start the head office (normal speed) and leave it running | `uv run python tools\head_office.py` |
+| 4 | **Terminal B:** from step 1 on, run your own server from inside `mywork` | `cd mywork` then `uv run uvicorn branch_api:app --reload --port 8008` |
+| 5 | After each step: save, then try it in the browser | `http://127.0.0.1:8008/docs` |
+| 6 | Fell behind? Copy the file as it is at the end of that step (replaces yours) | `copy catchup\s08\step3.py mywork\branch_api.py` (step1 to step5) |
+| 7 | **Checkpoint** after step 5, in `adv-genai` (one step only: add `-k step3`) | `uv run pytest tests/test_s08.py` → `9 passed` |
+| 8 | Save your work (inside `mywork`) | `git add branch_api.py` · `git commit -m "Branch API with FastAPI"` · `git push` |
+
+Mac / Linux: `cp catchup/s08/step3.py mywork/branch_api.py`, and `/` instead of `\` in paths. If Windows asks whether Python may use the network, click **Allow**. Port busy? Use `--port 8010`.
+
+**Starlette demo** (shown in class; run it yourself afterwards, from `adv-genai`): `uv run uvicorn s08_starlette_demo:app --app-dir starters --port 8007`, then open `http://127.0.0.1:8007/health`, `/rates/USD`, `/rates/XYZ` and `/docs` (Starlette alone has no docs page: 404). Read `starters\s08_starlette_demo.py` next to your own `branch_api.py`.
+
+**Practice after class** (three small endpoints, easy to hard): `copy starters\s08_practice.py mywork\s08_practice.py`, then `uv run pytest tests/test_s08_practice.py -k easy` (then `medium`, `hard`).
+
+---
+
+## Session 13 — Structured output: our API asks an LLM
+
+You continue in the file from Session 8, `mywork\branch_api.py`, and add one endpoint, `POST /classify`, in five steps. No new packages.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Check that your key still works | `uv run python hello.py` |
+| 3 | No `branch_api.py` from Session 8? Take the finished one | `copy catchup\s13\step0.py mywork\branch_api.py` |
+| 4 | **Terminal B:** start your server and leave it running | `cd mywork` then `uv run uvicorn branch_api:app --reload --port 8008` |
+| 5 | Try each step in the browser | `http://127.0.0.1:8008/docs` → POST /classify |
+| 6 | After step 4: watch a repair happen (uses a pretend LLM, nothing is sent to the internet) | `uv run python starters\s13_repair_demo.py` |
+| 7 | Fell behind? Copy the file as it is at the end of that step (replaces yours) | `copy catchup\s13\step3.py mywork\branch_api.py` (step1 to step5) |
+| 8 | **Checkpoint** after step 5, in `adv-genai` (one step only: add `-k step3`) | `uv run pytest tests/test_s13.py` → `9 passed` |
+| 9 | Save your work | `cd mywork`, `git add branch_api.py`, `git commit -m "Add /classify with structured output"`, `git push`, `cd ..` |
+
+The tests use a pretend LLM, so they need no internet and cost nothing. Your key stays in `.env`: never in code, in chat or on a shared screen. The head office is not needed in this session.
+
+**Practice after class** (a mood endpoint, easy to hard): `copy starters\s13_practice.py mywork\s13_practice.py`, then `uv run pytest tests/test_s13_practice.py -k easy` (then `medium`, `hard`).
+
+
+---
+
+## Session 8b — An agent behind your API (a first taste of agents, taught after Session 13)
+
+This class has its own folder and its own environment, so that nothing you have built so far changes. **Do steps 1 to 3 the day before**: step 3 downloads about 650 MB.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get the files (in the `adv-genai` folder) | `git pull` |
+| 2 | Copy the lab folder into your own folder (PowerShell) | `Copy-Item -Recurse labs\s08b_agent_preview mywork\agent_preview` |
+| 3 | Go into it and install (several minutes) | `cd mywork\agent_preview` then `uv sync` |
+| 4 | Check the install | `uv run python -c "import crewai; print(crewai.__version__)"` |
+| 5 | In class: create your empty file | `code crew_api.py` |
+| 6 | Steps 1 to 3: run the crew from the terminal | `uv run python crew_api.py` |
+| 7 | After step 3: see exactly what the crew sends to the LLM (pretend LLM, nothing leaves your computer) | `uv run python peek_inside.py` |
+| 8 | Step 4: start the API, then open `http://127.0.0.1:8010/docs` | `uv run uvicorn crew_api:app --reload --port 8010` |
+| 9 | Fell behind? | `copy catchup\step2.py crew_api.py` (step1 to step4) |
+| 10 | **Checkpoint** | `uv run pytest` → `7 passed` |
+| 11 | Save your work (inside `mywork\agent_preview`) | `git add crew_api.py pyproject.toml uv.lock .gitignore`, `git commit -m "A two-agent crew behind an API"`, `git push` |
+
+Every command from step 3 on is run **inside `mywork\agent_preview`**. Your key is the same `.env` in `adv-genai`. Never add the `.venv` folder to Git: the `.gitignore` in the folder keeps it out. Command Prompt: `xcopy /E /I labs\s08b_agent_preview mywork\agent_preview`. Mac / Linux: `cp -r labs/s08b_agent_preview mywork/agent_preview`.
+
+
+---
+
+## Session 14 — Prompts that hold up
+
+You continue with `mywork\branch_api.py` from Session 13. The prompt moves into a file, gets four versions, and a small script scores each one. No new packages.
+
+| # | Step | Command |
+|---|---|---|
+| 1 | Get today's files (in the `adv-genai` folder) | `git pull` |
+| 2 | Copy the eight labelled complaints into your folder | `copy starters\s14_cases.csv mywork\s14_cases.csv` |
+| 3 | **Terminal B:** start your server and leave it running | `cd mywork` then `uv run uvicorn branch_api:app --reload --port 8008` |
+| 4 | Score the prompt (inside `mywork`, after step 2 of the class) | `uv run python check_prompt.py` |
+| 5 | Make a new prompt version (inside `mywork`) | `copy prompts\classify_v2.txt prompts\classify_v3.txt`, then change the file name in `branch_api.py` and save |
+| 6 | Fell behind? Copy every file as it is at the end of that step (PowerShell, in `adv-genai`) | `Copy-Item -Recurse -Force catchup\s14\step3\* mywork\` (step1 to step5) |
+| 7 | **Checkpoint** after step 5, in `adv-genai` | `uv run pytest tests/test_s14.py` → `9 passed` |
+| 8 | Save your work | `cd mywork`, `git add branch_api.py check_prompt.py s14_cases.csv prompts`, `git commit -m "Prompt in a file, four versions, a check"`, `git push`, `cd ..` |
+
+Command Prompt instead of PowerShell: `xcopy /E /Y catchup\s14\step3 mywork\`. Mac / Linux: `cp -r catchup/s14/step3/* mywork/`.
+
+Saving a prompt `.txt` file does not restart the server: switch versions by changing the file name in `branch_api.py`. The real LLM answers the check, so scores differ a little between runs and between students.
+
+
+---
+
+## New joiners: catch-up 1 (how LLMs work)
+
+For students who joined after Session 12. It covers Sessions 9 to 12 in one sitting, with no code to write. First run the setup check, then the demos, one at a time, from the `adv-genai` folder:
+
+```powershell
+uv sync
+uv run pytest tests/test_setup.py          # 3 passed
+uv run python starters/nj1_demos.py tokens
+```
+
+The other demos are `temperature`, `forget`, `remember`, `chat`, `cutoff`, `errors` and `model`. Each one is explained in the session; `starters/nj1_demos.py` lists them at the top.
 
 ## Git and your work repository (`mywork`)
 
@@ -131,8 +316,43 @@ list_models.py                    which models your key can use
 tests/test_setup.py               Session 9a checkpoint (3 tests)
 tests/test_s03.py                 Session 3 checkpoint: reads mywork/clean_text.py (8 tests)
 starters/s03_clean_text.py        Session 3 starter: copy to mywork/clean_text.py
-tests/test_s04.py                 Session 4 checkpoint: reads mywork/loan_rules.py (8 tests)
+tests/test_s04.py                 Session 4 checkpoint: reads mywork/loan_rules.py (8 tests; -k build1 ... build4)
 starters/s04_loan_rules.py        Session 4 starter: copy to mywork/loan_rules.py
+starters/s04_hints.md             Session 4 hints: three levels for each build
+tests/test_s04_practice.py        Session 4 practice: reads mywork/s04_practice.py (-k easy / medium / hard)
+starters/s04_practice.py          Session 4 practice starter: copy to mywork/s04_practice.py
+tests/test_s04b.py                Session 4b checkpoint: reads mywork/college.py and mywork/bank.py (9 tests; -k college, build1 ... build4)
+starters/s04b_bank.py             Session 4b starter: copy to mywork/bank.py
+starters/s04b_hints.md            Session 4b hints: three levels for each build
+tests/test_s04b_practice.py       Session 4b practice: reads mywork/s04b_practice.py (-k easy / medium / hard)
+starters/s04b_practice.py         Session 4b practice starter: copy to mywork/s04b_practice.py
+tests/test_s05.py                 Session 5 checkpoint: reads the package mywork/loanapp (10 tests)
+starters/s05_loanapp/             Session 5 starter folder: copy to mywork/loanapp
+tools/head_office.py              Sessions 6-7 practice API ("the head office"): uv run python tools/head_office.py  (S7: add --slow 1)
+tests/test_s06.py                 Session 6 checkpoint: reads mywork/head_office_client.py (8 tests; -k step1 ... step5)
+catchup/s06/step1.py ... step5.py Session 6 catch-up files: the whole file at the end of each step
+starters/s06_raw_llm_call.py      Session 6: an LLM call made with plain HTTP, no SDK
+tests/test_s06_practice.py        Session 6 practice: reads mywork/s06_practice.py (-k easy / medium / hard)
+starters/s06_practice.py          Session 6 practice starter: copy to mywork/s06_practice.py
+tests/test_s07.py                 Session 7 checkpoint: reads mywork/async_branch.py (8 tests; -k step1 ... step5)
+catchup/s07/step1.py ... step5.py Session 7 catch-up files: the whole file at the end of each step
+starters/s07_llm_together.py      Session 7: three LLM questions, one by one and then together
+tests/test_s07_practice.py        Session 7 practice: reads mywork/s07_practice.py (-k easy / medium / hard)
+starters/s07_practice.py          Session 7 practice starter: copy to mywork/s07_practice.py
+tests/test_s08.py                 Session 8 checkpoint: reads mywork/branch_api.py (9 tests; -k step1 ... step5)
+catchup/s08/step1.py ... step5.py Session 8 catch-up files: the whole file at the end of each step
+tests/test_s08_practice.py        Session 8 practice: reads mywork/s08_practice.py (-k easy / medium / hard)
+starters/s08_practice.py          Session 8 practice starter: copy to mywork/s08_practice.py
+starters/s08_starlette_demo.py    Session 8 demo: the same small server with Starlette only (run it, do not type it)
+tests/test_s13.py                 Session 13 checkpoint: reads mywork/branch_api.py (9 tests; -k step1 ... step5; pretend LLM)
+catchup/s13/step0.py ... step5.py Session 13 catch-up files (step0 = the finished Session 8 file)
+starters/s13_repair_demo.py       Session 13 demo: shows the repair in your own file with a pretend LLM
+tests/test_s13_practice.py        Session 13 practice: reads mywork/s13_practice.py (-k easy / medium / hard)
+starters/s13_practice.py          Session 13 practice starter: copy to mywork/s13_practice.py
+tests/test_s14.py                 Session 14 checkpoint: reads mywork/branch_api.py, check_prompt.py and prompts/ (9 tests)
+catchup/s14/step1 ... step5       Session 14 catch-up folders: every file at the end of each step
+starters/s14_cases.csv            Session 14: eight labelled complaints; copy to mywork/s14_cases.csv
+labs/s08b_agent_preview/          Session 8b: CrewAI lab with its own pyproject.toml, tests, catch-up files and peek_inside.py; copy to mywork/agent_preview
 tests/test_s09a.py                checks the Session 9a notebook (offline, 6 tests)
 tests/test_s09b.py                Session 9b checkpoint (5 tests)
 module01/s09a_first_call.ipynb    Session 9a notebook: hello.py rebuilt cell by cell

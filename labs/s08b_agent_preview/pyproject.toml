@@ -1,0 +1,16 @@
+[project]
+name = "agent-preview"
+version = "0.1.0"
+description = "Session 8b: an agent behind your API (CrewAI + FastAPI). Its own environment, separate from the course."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "crewai>=1.14,<2",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "python-dotenv>=1.0,<2",
+    "httpx>=0.27,<1",
+    "pytest>=8.2,<9",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q -p no:cacheprovider -W ignore"

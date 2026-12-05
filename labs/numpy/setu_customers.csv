@@ -1,0 +1,21 @@
+CustomerID,Name,Branch,AccountType,Age,Balance
+SB1001,Ravi Kumar,Hyderabad,Savings,29,65000
+SB1002,Priya Sharma,Mumbai,Current,34,182000
+SB1003,Aman Verma,Hyderabad,Savings,26,8500
+SB1004,Sara Khan,Pune,Salary,31,61000
+SB1005,Kiran Rao,Chennai,Savings,28,76000
+SB1006,Anita Desai,Mumbai,Current,45,240500
+SB1007,Rahul Mehta,Hyderabad,Salary,38,54000
+SB1008,Sneha Iyer,Chennai,Savings,24,12000
+SB1009,Vikram Singh,Pune,Current,52,310000
+SB1010,Divya Menon,Hyderabad,Savings,27,47500
+SB1011,Arjun Nair,Chennai,Salary,33,88000
+SB1012,Meera Joshi,Pune,Savings,41,125000
+SB1013,Farhan Ali,Mumbai,Current,36,99000
+SB1014,Lakshmi Reddy,Hyderabad,Savings,58,205000
+SB1015,Rohit Gupta,Mumbai,Salary,30,43000
+SB1016,Neha Kapoor,Pune,Savings,25,9800
+SB1017,Suresh Babu,Chennai,Current,47,157000
+SB1018,Pooja Patil,Pune,Salary,29,71000
+SB1019,Imran Shaikh,Mumbai,Savings,39,36000
+SB1020,Kavya Pillai,Hyderabad,Savings,23,5200
