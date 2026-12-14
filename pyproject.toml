@@ -17,10 +17,19 @@ dependencies = [
     "pandas>=3.1.1",
     "uvicorn>=0.55.0",
     "fastapi>=0.165.0",
+    "pip-system-certs>=5.3",
+    "python-certifi-win32>=1.6.1",
 ]
 
 [tool.uv]
 package = false
+
+[tool.uv.workspace]
+members = [
+    "complaint-desk/complaint-desk",
+    "complaint-desk",
+    "mywork/complaint-desk",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

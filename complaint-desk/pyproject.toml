@@ -1,0 +1,19 @@
+[project]
+name = "complaint-desk"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Sruthi", email = "gsreddi89@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "crewai>=1.6.1",
+    "openai>=1.109.1",
+]
+
+[project.scripts]
+complaint-desk = "complaint_desk:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
